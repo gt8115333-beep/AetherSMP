@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090817">
+<title>AetherSMP — Your Next Adventure</title>
+<style>
+:root{--bg:#080713;--panel:rgba(20,17,39,.78);--line:rgba(173,130,255,.22);--text:#f6f1ff;--muted:#b9aecf;--cyan:#68efff;--purple:#ad78ff;--pink:#ff72d2}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;overflow-x:hidden}
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:-2}body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 15% 10%,rgba(105,49,180,.25),transparent 42%),radial-gradient(ellipse at 85% 30%,rgba(0,174,210,.13),transparent 38%),linear-gradient(180deg,rgba(8,7,19,.72),#080713 85%);pointer-events:none}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}.topbar{position:sticky;top:0;z-index:10;background:rgba(8,7,19,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.08em}.brand img{width:48px;height:48px;object-fit:cover;border-radius:50%;border:1px solid #a879ff;box-shadow:0 0 20px #9c62ff66}.brand span{font-size:17px}.links{display:flex;gap:22px;align-items:center;color:var(--muted);font-size:13px;font-weight:700}.links a:hover,.links a.active{color:var(--cyan)}.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:9px 12px;font-size:20px}
+.hero{min-height:650px;display:grid;place-items:center;text-align:center;padding:90px 0 80px}.eyebrow{display:inline-block;border:1px solid var(--line);background:#ffffff08;color:var(--cyan);padding:8px 14px;border-radius:30px;font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(42px,8vw,82px);line-height:.98;margin:20px 0 16px;letter-spacing:-.055em}.gradient{background:linear-gradient(100deg,#fff 5%,#b58aff 48%,#69efff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:650px;margin:0 auto;color:var(--muted);font-size:17px;line-height:1.75}.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}.btn{border:1px solid #9e71e8;background:linear-gradient(110deg,#9b5cff,#6740c7);color:white;padding:14px 21px;border-radius:12px;font-weight:850;font-size:13px;box-shadow:0 8px 30px #8c4fff35;transition:.2s;cursor:pointer}.btn:hover{transform:translateY(-3px);filter:brightness(1.12)}.btn.secondary{background:#ffffff08;border-color:var(--line);box-shadow:none}.server-pill{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:12px 16px;border:1px solid var(--line);background:#100d20;border-radius:12px;color:#dcd2ef;font-size:13px}.dot{width:8px;height:8px;background:#66ffb4;border-radius:50%;box-shadow:0 0 12px #66ffb4}
+.page-view{display:none}.page-view.active{display:block}.page-view.hero.active{display:grid}section{padding:78px 0}.section-head{text-align:center;margin-bottom:34px}.kicker{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}.section-head h2{font-size:clamp(30px,5vw,46px);margin:10px 0}.section-head p{color:var(--muted);margin:0 auto;max-width:620px;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 15px 45px #0003;transition:.22s}.card:hover{transform:translateY(-5px);border-color:#9c70e8}.ico{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#9d5dff33,#5deeff1c);border:1px solid var(--line);font-size:23px}.card h3{margin:17px 0 9px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}.tag{display:inline-block;margin-top:16px;color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}.feature-list{display:grid;gap:12px}.feature-row{display:flex;gap:13px;align-items:flex-start;padding:16px;border-radius:14px;background:#ffffff07;border:1px solid var(--line)}.feature-row b{display:block;margin-bottom:5px}.feature-row small{color:var(--muted);line-height:1.5}.rank-card{text-align:center}.rank-card .ico{margin:auto}.rank-card h3{margin-bottom:8px}.rank-card p{min-height:48px}.rank-note{margin-top:18px;padding:15px;border:1px dashed #a879ff66;border-radius:12px;color:var(--muted);font-size:13px;line-height:1.6}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rule{display:flex;gap:13px;padding:17px;border:1px solid var(--line);background:#ffffff06;border-radius:14px}.num{flex:0 0 30px;height:30px;border-radius:9px;background:#a56bff22;color:var(--cyan);display:grid;place-items:center;font-weight:900}.rule p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}.rule b{display:block;color:var(--text);margin-bottom:4px}
+.joinbox{max-width:780px;margin:auto;text-align:center;padding:38px;border:1px solid #a879ff55;border-radius:22px;background:linear-gradient(135deg,#261541bb,#101a2dbb);box-shadow:0 20px 70px #0005}.joinbox h2{font-size:clamp(30px,5vw,44px);margin:0 0 12px}.joinbox p{color:var(--muted);line-height:1.7}.ipbox{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0}.ip{padding:13px 16px;border-radius:10px;background:#080713;border:1px solid var(--line);font-family:ui-monospace,monospace;color:var(--cyan);font-size:14px}.footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot a{color:#d8c8f7}.foot a:hover{color:var(--cyan)}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1c1530;border:1px solid #a879ff;color:white;padding:11px 16px;border-radius:10px;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.menu{display:block}.links{display:none;position:absolute;top:76px;left:0;right:0;padding:18px 5%;background:#0d0a1c;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.open{display:flex}.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.rules{grid-template-columns:1fr}.hero{min-height:590px;padding-top:70px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.card{padding:21px}.joinbox{padding:26px 18px}.brand span{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Cinematic home upgrade */
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:690px}
+.hero:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:
+ radial-gradient(ellipse at 50% 42%,rgba(119,72,210,.25),transparent 38%),
+ radial-gradient(ellipse at 50% 100%,rgba(40,210,255,.12),transparent 48%),
+ linear-gradient(180deg,rgba(8,7,19,.08),rgba(8,7,19,.34))}
+.hero:after{content:"";position:absolute;z-index:-1;left:50%;top:48%;width:min(72vw,650px);height:min(72vw,650px);transform:translate(-50%,-50%);border:1px solid rgba(120,220,255,.12);border-radius:50%;box-shadow:0 0 70px rgba(132,83,255,.13),inset 0 0 70px rgba(132,83,255,.08);animation:heroPulse 7s ease-in-out infinite}
+.hero-art{position:absolute;z-index:-1;left:50%;top:48%;width:min(58vw,520px);height:min(58vw,520px);transform:translate(-50%,-50%);border-radius:50%;background:conic-gradient(from 30deg,transparent 0 18%,rgba(103,239,255,.10) 22%,transparent 34% 58%,rgba(173,120,255,.13) 68%,transparent 82%);filter:blur(2px);animation:heroSpin 32s linear infinite}
+.hero-content{position:relative;z-index:1}
+.hero .eyebrow{box-shadow:0 0 28px rgba(104,239,255,.12)}
+.hero h1{text-shadow:0 8px 50px rgba(173,120,255,.18)}
+.hero p{text-shadow:0 2px 16px #080713}
+.hero .actions .btn{box-shadow:0 10px 38px rgba(140,79,255,.28)}
+.hero .cinematic-line{margin:26px auto 0;width:min(360px,70%);height:1px;background:linear-gradient(90deg,transparent,rgba(104,239,255,.65),rgba(173,120,255,.65),transparent)}
+.hero .scroll-hint{margin-top:18px;color:#a99cbd;font-size:10px;letter-spacing:.24em;font-weight:800;text-transform:uppercase;animation:hintFloat 2s ease-in-out infinite}
+@keyframes heroPulse{0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.96)}50%{opacity:.9;transform:translate(-50%,-50%) scale(1.04)}}
+@keyframes heroSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes hintFloat{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(5px);opacity:1}}
+.weapon-showcase{margin-top:42px}
+.weapon-card{position:relative;overflow:hidden;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end}
+.weapon-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 32%,rgba(110,224,255,.16),transparent 35%),linear-gradient(145deg,rgba(125,77,210,.12),transparent 58%)}
+.weapon-card>*{position:relative}
+.weapon-art{height:120px;display:grid;place-items:center;margin:-4px 0 12px}
+.weapon-art span{font-size:76px;filter:drop-shadow(0 0 18px rgba(104,239,255,.35));transform:rotate(-18deg);display:block}
+.weapon-card:nth-child(2) .weapon-art span{filter:drop-shadow(0 0 18px rgba(255,114,210,.35));transform:rotate(18deg)}
+.weapon-card:nth-child(3) .weapon-art span{filter:drop-shadow(0 0 18px rgba(173,120,255,.4));transform:rotate(-12deg)}
+.weapon-label{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+@media(max-width:760px){.hero{min-height:620px}.hero:after{width:90vw;height:90vw}.hero-art{width:78vw;height:78vw}}
+@media(prefers-reduced-motion:reduce){.hero:after,.hero-art,.hero .scroll-hint{animation:none}}
+
+
+/* Discord tag-claim buttons */
+.tag-claim{display:inline-flex;align-self:flex-start;margin-top:16px;padding:10px 13px;font-size:10px;letter-spacing:.08em}
+.rank-card{display:flex;flex-direction:column;align-items:flex-start}
+.rank-card .tag{margin-top:10px}
+
+
+/* Detailed MythicWeaponsUltimate cards */
+.weapon-grid{align-items:stretch}
+.weapon-card{height:100%;min-height:330px;gap:9px}
+.weapon-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.weapon-card p b{color:var(--text)}
+.weapon-card h3{margin:2px 0 4px}
+@media(max-width:600px){.weapon-card{min-height:unset}}
+
+
+/* Dedicated server specifications page */
+.server-spec-hero{display:flex;align-items:center;justify-content:center;gap:clamp(24px,6vw,76px);padding:clamp(26px,5vw,58px);margin:0 auto 18px;max-width:900px;min-height:270px;background:radial-gradient(circle at 25% 50%,rgba(104,239,255,.10),transparent 34%),linear-gradient(135deg,rgba(39,23,67,.9),rgba(12,22,42,.9));}
+.ram-orbit{width:170px;height:170px;flex:0 0 170px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(104,239,255,.45);background:radial-gradient(circle,rgba(104,239,255,.16),rgba(173,120,255,.08) 55%,transparent 70%);box-shadow:0 0 45px rgba(104,239,255,.13),inset 0 0 35px rgba(173,120,255,.12);position:relative}
+.ram-orbit:before,.ram-orbit:after{content:"";position:absolute;inset:12px;border:1px dashed rgba(173,120,255,.48);border-radius:50%;animation:ramOrbit 18s linear infinite}
+.ram-orbit:after{inset:-7px;border-color:rgba(104,239,255,.24);animation-direction:reverse;animation-duration:25s}
+.ram-orbit span{font-size:30px;font-weight:950;letter-spacing:.12em;color:var(--cyan);text-shadow:0 0 22px rgba(104,239,255,.55)}
+.server-spec-copy{max-width:430px}
+.ram-number{font-size:clamp(58px,9vw,92px);font-weight:950;letter-spacing:-.07em;line-height:1;margin:12px 0 4px;background:linear-gradient(100deg,#fff,#ad78ff 48%,#68efff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ram-number span{font-size:.48em;letter-spacing:-.03em}
+.server-spec-copy h3{font-size:20px;margin:8px 0}
+.server-spec-copy p{color:var(--muted);line-height:1.7;margin:0}
+.server-spec-grid .card{min-height:185px}
+@keyframes ramOrbit{to{transform:rotate(360deg)}}
+@media(max-width:650px){.server-spec-hero{flex-direction:column;text-align:center}.ram-orbit{width:145px;height:145px;flex-basis:145px}.server-spec-copy{max-width:none}.server-spec-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ram-orbit:before,.ram-orbit:after{animation:none}}
+
+</style>
+</head>
+<body>
+<canvas id="particles" aria-hidden="true"></canvas>
+<header class="topbar"><div class="wrap nav">
+<a class="brand" href="#home"><span>AETHER<span style="color:#75eaff">SMP</span></span></a>
+<button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
+<nav class="links" id="navLinks"><a href="#home">HOME</a><a href="#features">FEATURES</a><a href="#ranks">RANKS</a><a href="#server">SERVER</a><a href="#rules">RULES</a><a href="#join">JOIN US</a></nav>
+</div></header>
+<main>
+<section class="hero page-view active" id="home"><div class="hero-art" aria-hidden="true"></div><div class="wrap hero-content">
+<div class="eyebrow">✦ Java Edition · Minecraft 1.21+ ✦</div>
+<h1>ENTER THE <span class="gradient">AETHER</span></h1>
+<p>Your next survival adventure starts here. Build your base, explore with friends, collect gems, discover custom weapons and make your mark on AetherSMP.</p>
+<div class="actions"><a class="btn" href="#join">JOIN THE SERVER</a><a class="btn secondary" href="https://discord.gg/pANFpYQFK" target="_blank" rel="noopener">JOIN DISCORD ↗</a></div>
+<div class="server-pill"><span class="dot"></span> Server IP: <strong>amd2.aveexcloud.in:25565</strong></div><div class="cinematic-line"></div><div class="scroll-hint">✦ YOUR ADVENTURE AWAITS ✦</div>
+</div></section>
+
+<section class="page-view" id="features"><div class="wrap"><div class="section-head"><div class="kicker">WHAT MAKES US DIFFERENT</div><h2>Server <span class="gradient">Features</span></h2><p>A survival experience with extra systems to make exploring, collecting and playing together more exciting.</p></div>
+<div class="grid">
+<article class="card"><div class="ico">⚔️</div><h3>Custom Weapons</h3><p>Discover special custom weapons and bring a fresh twist to your survival adventures.</p><span class="tag">Combat · Adventure</span></article>
+<article class="card"><div class="ico">💎</div><h3>Gems System</h3><p>Collect and explore the server's gem system as part of your AetherSMP journey.</p><span class="tag">Collect · Explore</span></article>
+<article class="card"><div class="ico">🏷️</div><h3>Custom Tags</h3><p>Show your style and identity with custom tags in the community.</p><span class="tag">Personalize</span></article>
+<article class="card"><div class="ico">🌍</div><h3>Survival SMP</h3><p>Play normal survival, gather resources, build your base and explore the world.</p><span class="tag">Java Survival</span></article>
+<article class="card"><div class="ico">🏡</div><h3>Build Your Legacy</h3><p>Create your own place in the world and make memorable builds with other players.</p><span class="tag">Build · Create</span></article>
+<article class="card"><div class="ico">🤝</div><h3>Community</h3><p>Meet other players, team up and stay connected through the AetherSMP Discord.</p><span class="tag">Play Together</span></article>
+</div>
+<div class="weapon-showcase">
+<div class="section-head" style="margin:54px 0 24px"><div class="kicker">BUILT FOR ADVENTURE</div><h2>Custom Weapons <span class="gradient">Showcase</span></h2><p>Take a closer look at the custom-weapon experience waiting in AetherSMP. Discover their details in-game.</p></div>
+<div class="grid weapon-grid">
+<article class="card weapon-card"><div class="weapon-art"><span aria-hidden="true">⚔️</span></div><div class="weapon-label">MYTHIC WEAPON 01</div><h3>Blood Blade</h3><p><b>Passive:</b> Permanent Strength II.</p><p><b>Ability 1 · Bleed Strike</b><br>Shift + Right-Click — heavy strike with 5-second bleed effect.</p><p><b>Ability 2 · Blood Dash</b><br>Double Right-Click — dash through enemies with impact and knockback.</p></article>
+<article class="card weapon-card"><div class="weapon-art"><span aria-hidden="true">⚒️</span></div><div class="weapon-label">MYTHIC WEAPON 02</div><h3>Titanium Axe</h3><p><b>Passive:</b> Boosted attack damage and attack speed.</p><p><b>Ability 1 · Ground Smash</b><br>Right-Click — AOE shockwave, up to 12 hearts of damage.</p><p><b>Ability 2 · Titan Stun</b><br>Shift + Right-Click — next melee hit stuns for 3 seconds.</p></article>
+<article class="card weapon-card"><div class="weapon-art"><span aria-hidden="true">❄️</span></div><div class="weapon-label">MYTHIC WEAPON 03</div><h3>Frozen Crossbow</h3><p><b>Passive:</b> Arrows deal 3 hearts of true damage.</p><p><b>Ability 1 · Frozen Shot</b><br>Left-Click — empowers the next shot to freeze and damage its target.</p><p><b>Ability 2 · Ice Nova</b><br>Shift + Right-Click — loads a frost arrow with up to 14 hearts of AOE damage.</p></article>
+<article class="card weapon-card"><div class="weapon-art"><span aria-hidden="true">🔱</span></div><div class="weapon-label">MYTHIC WEAPON 04</div><h3>Void Trident</h3><p><b>Passive:</b> Water Breathing and Dolphin's Grace.</p><p><b>Ability 1 · Void Cloak</b><br>Sneak — activates a stealth effect.</p><p><b>Ability 2 · Void Rift</b><br>Jump + Right-Click — blink up to 25 blocks forward; compatible with Riptide.</p></article>
+<article class="card weapon-card"><div class="weapon-art"><span aria-hidden="true">🔥</span></div><div class="weapon-label">MYTHIC WEAPON 05</div><h3>Inferno Mace</h3><p><b>Passive:</b> Enhanced aerial combat with configurable Max Density cap.</p><p><b>Ability 1 · Inferno Shockwave</b><br>Right-Click — fiery shockwave that ignites nearby enemies.</p><p><b>Ability 2 · Hell Boost</b><br>Shift + Right-Click — launches you upward for a mace smash setup.</p></article>
+<article class="card weapon-card"><div class="weapon-art"><span aria-hidden="true">⚡</span></div><div class="weapon-label">MYTHIC WEAPON 06</div><h3>Storm Shield</h3><p><b>Passive:</b> Unbreakable defensive utility; works in mainhand or offhand.</p><p><b>Ability 1 · Divine Protection</b><br>Sneak on ground — grants temporary damage immunity.</p><p><b>Ability 2 · Damage Reflect</b><br>Jump + Sneak — reflects incoming damage back at attackers.</p></article>
+</div></div>
+</div></section>
+
+<section class="page-view" id="ranks"><div class="wrap"><div class="section-head"><div class="kicker">PLAYER IDENTITY</div><h2>Custom <span class="gradient">Tags</span></h2><p>Choose a tag and tap its Discord button to request it from the AetherSMP team.</p></div>
+<div class="grid">
+<article class="card rank-card"><div class="ico">▶</div><h3>YOUTUBER</h3><p>For creators in the AetherSMP community.</p><span class="tag">Custom Tag</span><a class="btn secondary tag-claim" href="https://discord.gg/pANFpYQFK" target="_blank" rel="noopener">CLAIM ON DISCORD ↗</a></article>
+<article class="card rank-card"><div class="ico">✦</div><h3>MEMBER</h3><p>For members of the server community.</p><span class="tag">Custom Tag</span><a class="btn secondary tag-claim" href="https://discord.gg/pANFpYQFK" target="_blank" rel="noopener">CLAIM ON DISCORD ↗</a></article>
+<article class="card rank-card"><div class="ico">⌛</div><h3>OG</h3><p>A tag for longstanding community players.</p><span class="tag">Custom Tag</span><a class="btn secondary tag-claim" href="https://discord.gg/pANFpYQFK" target="_blank" rel="noopener">CLAIM ON DISCORD ↗</a></article>
+<article class="card rank-card"><div class="ico">⚔️</div><h3>PVPER</h3><p>For players known for player-versus-player battles.</p><span class="tag">Custom Tag</span><a class="btn secondary tag-claim" href="https://discord.gg/pANFpYQFK" target="_blank" rel="noopener">CLAIM ON DISCORD ↗</a></article>
+<article class="card rank-card"><div class="ico">🛡️</div><h3>MOD</h3><p>For members of the server moderation team.</p><span class="tag">Staff Tag</span><a class="btn secondary tag-claim" href="https://discord.gg/pANFpYQFK" target="_blank" rel="noopener">CLAIM ON DISCORD ↗</a></article>
+<article class="card rank-card"><div class="ico">👑</div><h3>OWNER</h3><p>Server owner: <strong style="color:var(--cyan)">GT_PLAYS_YT</strong></p><span class="tag">Server Owner</span></article>
+</div></div></section>
+
+
+<section class="page-view" id="server"><div class="wrap">
+<div class="section-head"><div class="kicker">POWERING THE ADVENTURE</div><h2>Server <span class="gradient">Specifications</span></h2><p>Explore the server resources configured for AetherSMP: CPU, memory and disk capacity.</p></div>
+<div class="server-spec-hero card">
+  <div class="ram-orbit" aria-hidden="true"><span>32 GB</span></div>
+  <div class="server-spec-copy"><div class="kicker">AETHERSMP SERVER RESOURCES</div><div class="ram-number">31.54 <span>GiB</span></div><h3>Memory Allocation</h3><p>Reported memory capacity for the AetherSMP server instance.</p></div>
+</div>
+<div class="grid server-spec-grid">
+  <article class="card"><div class="ico">⚙️</div><div class="kicker">PROCESSOR</div><div class="ram-number">300<span>%</span></div><h3>CPU Allocation</h3><p>Reported CPU allocation: 300%.</p></article>
+  <article class="card"><div class="ico">🧠</div><div class="kicker">MEMORY</div><div class="ram-number">31.54 <span>GiB</span></div><h3>Memory</h3><p>Reported server memory: 31.54 GiB (about 32 GB).</p></article>
+  <article class="card"><div class="ico">💾</div><div class="kicker">STORAGE</div><div class="ram-number">19.53 <span>GiB</span></div><h3>Disk Space</h3><p>Reported disk capacity: 19.53 GiB.</p></article>
+</div>
+<div class="rank-note" style="margin:22px auto 0;max-width:780px;text-align:center"></div>
+</div></section>
+
+<section class="page-view" id="rules"><div class="wrap"><div class="section-head"><div class="kicker">PLAY FAIR · PLAY NICE</div><h2>Community <span class="gradient">Rules</span></h2><p>Suggested starter rules for a friendly and fair survival community.</p></div>
+<div class="rules">
+<div class="rule"><span class="num">01</span><p><b>Respect everyone</b>Be kind to players and staff. Harassment and hate speech are not allowed.</p></div>
+<div class="rule"><span class="num">02</span><p><b>No cheating</b>Do not use hacked clients, X-ray or unfair advantages.</p></div>
+<div class="rule"><span class="num">03</span><p><b>No griefing or stealing</b>Respect other players' builds, chests and belongings.</p></div>
+<div class="rule"><span class="num">04</span><p><b>No spam</b>Keep chat useful and avoid repeated messages or advertising.</p></div>
+<div class="rule"><span class="num">05</span><p><b>Do not exploit bugs</b>Report glitches or exploits to the staff team instead of abusing them.</p></div>
+<div class="rule"><span class="num">06</span><p><b>Listen to staff</b>Follow reasonable staff instructions and use Discord for support.</p></div>
+</div></div></section>
+
+<section class="page-view" id="join"><div class="wrap"><div class="joinbox"><div class="kicker">READY TO PLAY?</div><h2>Join <span class="gradient">AetherSMP</span></h2><p>Open Minecraft Java Edition (1.21+), add our server address and jump into survival.</p>
+<div class="ipbox"><span class="ip" id="serverIp">amd2.aveexcloud.in:25565</span><button class="btn" id="copyBtn">COPY IP</button></div>
+<div class="actions"><a class="btn secondary" href="https://discord.gg/pANFpYQFK" target="_blank" rel="noopener">DISCORD ↗</a><a class="btn secondary" href="https://youtube.com/@gtplaysyt19?si=eyLbNEA9Q01pQETx" target="_blank" rel="noopener">YOUTUBE ↗</a></div>
+</div></div></section>
+</main>
+<footer class="footer"><div class="wrap foot"><span>© 2026 AetherSMP · Made for the community.</span><span><a href="https://discord.gg/pANFpYQFK" target="_blank" rel="noopener">Discord</a> · <a href="https://youtube.com/@gtplaysyt19?si=eyLbNEA9Q01pQETx" target="_blank" rel="noopener">YouTube</a></span></div></footer>
+<div class="toast" id="toast">Server IP copied!</div>
+<script>
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+
+function showView(id){
+ const target=document.getElementById(id);
+ if(!target || !target.classList.contains('page-view')) return;
+ document.querySelectorAll('.page-view').forEach(view=>view.classList.toggle('active',view===target));
+ navLinks.querySelectorAll('a').forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+id));
+ navLinks.classList.remove('open');
+ window.scrollTo({top:0,behavior:'smooth'});
+ history.replaceState(null,'','#'+id);
+}
+document.querySelectorAll('a[href^="#"]').forEach(link=>{
+ link.addEventListener('click',event=>{
+  const id=link.getAttribute('href').slice(1);
+  if(document.getElementById(id)?.classList.contains('page-view')){
+   event.preventDefault();showView(id);
+  }
+ });
+});
+const initial=(location.hash||'#home').slice(1);
+showView(document.getElementById(initial)?.classList.contains('page-view')?initial:'home');
+
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+ const ip=document.getElementById('serverIp').textContent.trim(),toast=document.getElementById('toast');
+ try{await navigator.clipboard.writeText(ip)}catch(e){const t=document.createElement('textarea');t.value=ip;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+ toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800);
+});
+const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');let w,h,stars=[];
+function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';stars=Array.from({length:Math.min(100,Math.floor(innerWidth/12))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.7+.4,v:Math.random()*.35+.08,a:Math.random()*.55+.15}))}
+function draw(){ctx.clearRect(0,0,w,h);for(const s of stars){s.y-=s.v*devicePixelRatio;if(s.y<0){s.y=h;s.x=Math.random()*w}ctx.beginPath();ctx.arc(s.x,s.y,s.r*devicePixelRatio,0,Math.PI*2);ctx.fillStyle=`rgba(170,135,255,${s.a})`;ctx.fill()}requestAnimationFrame(draw)}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){resize();draw();addEventListener('resize',resize)}
+</script>
+</body></html>
